@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Table to Excalidraw — paste a spreadsheet, get a hand-drawn table</title>
+<meta name="description" content="Paste cells from Excel or Google Sheets, CSV or Markdown and paste an editable table into Excalidraw. Runs in your browser.">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Table to Excalidraw</h1>
+  <p>Paste cells from a spreadsheet, CSV or Markdown. Copy. Press <kbd>Ctrl</kbd>/<kbd>⌘</kbd> <kbd>V</kbd> in Excalidraw. Nothing is uploaded.</p>
+</header>
+<main>
+  <section id="in">
+    <label for="source">Your table</label>
+    <textarea id="source" spellcheck="false" placeholder="Paste here"></textarea>
+    <div class="row">
+      <label><input type="checkbox" id="header" checked> First row is a header</label>
+      <label>Font <select id="font"><option value="hand">Hand-drawn</option><option value="normal">Normal</option><option value="code">Code</option></select></label>
+      <label>Size <select id="size"><option value="16">S</option><option value="20" selected>M</option><option value="28">L</option></select></label>
+      <label>Lines <select id="rough"><option value="1">Sketchy</option><option value="0">Straight</option><option value="2">Very sketchy</option></select></label>
+      <label>Header <select id="fill"><option value="#a5d8ff">Blue</option><option value="#ffec99">Yellow</option><option value="#b2f2bb">Green</option><option value="#e9ecef">Grey</option><option value="transparent">None</option></select></label>
+    </div>
+    <p id="status" role="status"></p>
+    <div class="row">
+      <button type="button" id="copy" class="main">Copy for Excalidraw</button>
+      <button type="button" id="download">Download .excalidraw</button>
+      <button type="button" id="example">Example</button>
+    </div>
+  </section>
+  <section aria-label="Preview"><div id="preview"></div></section>
+  <section id="back">
+    <h2>The other way round</h2>
+    <p>Select a table in Excalidraw, copy it, paste below. You get Markdown or CSV.</p>
+    <textarea id="scene" spellcheck="false" placeholder="Paste the Excalidraw selection here" aria-label="Excalidraw selection"></textarea>
+    <p id="back-status" role="status"></p>
+    <textarea id="result" readonly spellcheck="false" aria-label="Table as text"></textarea>
+    <div class="row">
+      <label>As <select id="as"><option value="md">Markdown</option><option value="csv">CSV</option></select></label>
+      <button type="button" id="copy-result">Copy text</button>
+    </div>
+  </section>
+</main>
+<footer>
+  <p>Not affiliated with Excalidraw. <a href="https://github.com/z00mggwp/table-to-excalidraw">Source (MIT)</a></p>
+</footer>
+<script src="src/table.js"></script>
+<script src="src/scene.js"></script>
+<script src="src/app.js"></script>
+</body>
+</html>
